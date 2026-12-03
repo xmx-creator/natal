@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu de Natal · Anne Meireles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f9f0df;--bg2:#f1e2c8;--ink:#882924;--soft:#9a5a4f;--red:#882924;--red2:#a3342d;--gold:#882924}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 35%,#fdf7ec 0%,var(--bg) 50%,var(--bg2) 100%);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:relative;z-index:1;text-align:center;padding:18px 16px 6px}
+header h1{margin:0;font:400 clamp(24px,3.4vw,34px)/1.05 "Yeseva One",Georgia,serif;text-wrap:balance}
+header h1 span{color:#c4161c}
+header p{margin:4px 0 0;color:var(--soft);font-size:14px}
+header .addr{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(136,41,36,.3);padding-bottom:1px}
+header .addr:hover{border-color:var(--ink)}
+header .addr svg{width:16px;height:16px;flex:none}
+header .addr span{white-space:nowrap}header .addr .sep{font-style:normal}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 12px}
+.wrap{width:min(94vw,calc((100svh - 215px)*1.414));position:relative}
+.book{filter:drop-shadow(0 20px 34px rgba(110,40,30,.28))}
+.page{background:#fdfaf4}
+.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.page.hard{background:#fbf6ec}
+.back{position:absolute;inset:0}.back>img{position:absolute;inset:0}
+.back .card{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);background:rgba(255,252,246,.94);border-radius:14px;padding:7% 6%;text-align:center;color:#2f3b2a;box-shadow:0 10px 30px rgba(80,40,20,.18)}
+.back .card b{display:block;font:400 clamp(20px,3.2vw,34px)/1.05 "Yeseva One",serif;color:var(--red)}
+.back .card small{display:block;letter-spacing:.06em;font-weight:600;font-size:clamp(9px,1.1vw,13px);margin:6px 0 12px}
+.back .card a{display:inline-block;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(11px,1.2vw,14px);padding:10px 14px;border-radius:999px;pointer-events:auto}
+.back .card p{margin:10px 0 0;font-size:clamp(9px,1.05vw,12px);line-height:1.4}
+.hint{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);background:rgba(136,41,36,.85);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.hint.off{opacity:0}
+.bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:26px 12px 18px}
+.bar button,.bar a{font:600 15px Montserrat,sans-serif;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(136,41,36,.3);border-radius:999px;height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+.bar button:hover{background:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.bar .wa:hover{background:#24a75b}
+.count{min-width:110px;text-align:center;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}
+@media(max-width:600px){header .addr{display:inline-block;font-size:13px;line-height:1.45;max-width:300px}header .addr svg{vertical-align:-3px;margin-right:4px}header .addr .sep{display:none}.wrap{width:min(92vw,calc((100svh - 255px)*.707))}.count{min-width:auto}.bar{gap:8px;padding-top:30px}.bar .wa span{display:none}.hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <h1>Menu de <span>Natal</span></h1>
+  <p>Anne Meireles Patisserie</p>
+  <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Get%C3%BAlio%20Vargas%2C%20221%2C%20Centro%2C%20S%C3%A3o%20Louren%C3%A7o%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Getúlio Vargas, 221, Centro</span><i class="sep"> · </i> <span>São Lourenço/MG</span></a>
+</header>
+<main>
+  <div class="wrap">
+    <div class="loading" id="loading">Abrindo o cardápio…</div>
+    <div class="book" id="book">
+      <div class="page hard" data-density="hard"><img src="pages/p1.jpg" alt="Capa: Menu Natal, Anne Meireles Patisserie"></div>
+      <div class="page"><img src="pages/p2.jpg" alt="Lembrei de você: lembrancinhas de Natal com preços"></div>
+      <div class="page"><img src="pages/p3.jpg" alt="Presentes doces: caixas e bombons de Natal com preços"></div>
+      <div class="page"><img src="pages/p4.jpg" alt="Sobremesas tradicionais com preços"></div>
+      <div class="page"><img src="pages/p5.jpg" alt="Informações: encomendas até 23/12, retirada na loja, pagamento e endereço"></div>
+      <div class="page hard" data-density="hard">
+        <div class="back">
+          <img src="pages/p6.jpg" alt="">
+          <div class="card">
+            <b>Feliz Natal!</b>
+            <small>ANNE MEIRELES PATISSERIE</small>
+            <a href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20Menu%20de%20Natal%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+            <p>(35) 98821-0900<br>Av. Getúlio Vargas, 221, Centro<br>Encomendas até 23/12</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hint" id="hint">Arraste a ponta da página para virar</div>
+  </div>
+</main>
+<nav class="bar" aria-label="Controles do cardápio">
+  <button id="prev" aria-label="Página anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="count" id="count" aria-live="polite">Capa</span>
+  <button id="next" aria-label="Próxima página"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="snd" aria-pressed="true" aria-label="Som de página"><svg class="i" viewBox="0 0 24 24" id="sndIcon"></svg></button>
+  <a class="wa" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20Menu%20de%20Natal%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Encomendar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>Encomendar</span>
+  </a>
+</nav>
+<script src="pageflip.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const bookEl = $('book'), total = 6;
+  const pf = new St.PageFlip(bookEl, {
+    width: 500, height: 707, size: 'stretch',
+    minWidth: 240, maxWidth: 1000, minHeight: 340, maxHeight: 1414,
+    showCover: true, usePortrait: true, mobileScrollSupport: false,
+    maxShadowOpacity: .45, flippingTime: 900, drawShadow: true
+  });
+  pf.loadFromHTML(bookEl.querySelectorAll('.page'));
+  $('loading').remove();
+
+  const label = i => {
+    if (i === 0) return 'Capa';
+    if (i === total - 1) return 'Contracapa';
+    if (pf.getOrientation() === 'landscape' && i + 1 < total - 1) return `Páginas ${i + 1}–${i + 2}`;
+    return `Página ${i + 1} de ${total}`;
+  };
+  const update = () => {
+    const i = pf.getCurrentPageIndex();
+    $('count').textContent = label(i);
+    $('prev').disabled = i === 0;
+    $('next').disabled = i >= total - 1;
+  };
+
+  /* som de papel: ruído filtrado gerado no navegador */
+  let soundOn = true, ctx = null;
+  try { soundOn = localStorage.getItem('menuSom') !== '0'; } catch (e) {}
+  const drawIcon = () => {
+    $('sndIcon').innerHTML = soundOn
+      ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'
+      : '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>';
+    $('snd').setAttribute('aria-pressed', String(soundOn));
+  };
+  drawIcon();
+  const swish = () => {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const dur = .55, n = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let k = 0; k < n; k++) { const t = k / n; d[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) ** 1.5 * (1 - t * .5); }
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(900, ctx.currentTime); f.frequency.linearRampToValueAtTime(2600, ctx.currentTime + dur);
+      const g = ctx.createGain(); g.gain.value = .22;
+      src.connect(f).connect(g).connect(ctx.destination); src.start();
+    } catch (e) {}
+  };
+  $('snd').addEventListener('click', () => {
+    soundOn = !soundOn; drawIcon();
+    try { localStorage.setItem('menuSom', soundOn ? '1' : '0'); } catch (e) {}
+  });
+
+  const hideHint = () => $('hint').classList.add('off');
+  pf.on('flip', () => { update(); hideHint(); });
+  pf.on('changeOrientation', update);
+  pf.on('changeState', e => { if (e.data === 'flipping') swish(); });
+  setTimeout(hideHint, 7000);
+
+  $('prev').addEventListener('click', () => pf.flipPrev());
+  $('next').addEventListener('click', () => pf.flipNext());
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') pf.flipNext();
+    if (e.key === 'ArrowLeft') pf.flipPrev();
+  });
+  /* links dentro das páginas continuam clicáveis */
+  bookEl.addEventListener('click', e => { const a = e.target.closest('a'); if (a) e.stopPropagation(); }, true);
+  update();
+
+  /* neve */
+  const cv = $('snow'), c2 = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  const size = () => {
+    W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
+    const count = Math.min(140, Math.round(innerWidth / 9));
+    flakes = Array.from({ length: count }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.2 + .6) * devicePixelRatio, s: Math.random() * .6 + .25, w: Math.random() * Math.PI * 2 }));
+  };
+  const snowObs = new ResizeObserver(size); snowObs.observe(document.body);
+  const tick = () => {
+    c2.clearRect(0, 0, W, H); c2.fillStyle = 'rgba(136,41,36,.22)';
+    for (const f of flakes) {
+      f.y += f.s * devicePixelRatio; f.w += .01; f.x += Math.sin(f.w) * .4 * devicePixelRatio;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      c2.beginPath(); c2.arc(f.x, f.y, f.r, 0, 7); c2.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { size(); tick(); }
+}
+</script>
+</body>
+</html>
