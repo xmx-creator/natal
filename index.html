@@ -45,7 +45,13 @@ main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-
 .count{min-width:110px;text-align:center;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}
-@media(max-width:600px){header .addr{display:inline-block;font-size:13px;line-height:1.45;max-width:300px}header .addr svg{vertical-align:-3px;margin-right:4px}header .addr .sep{display:none}.wrap{width:min(92vw,calc((100svh - 255px)*.707))}.count{min-width:auto}.bar{gap:8px;padding-top:30px}.bar .wa span{display:none}.hint{font-size:12px}}
+.shield{position:absolute;inset:0;z-index:5;display:none;cursor:zoom-in;touch-action:none;-webkit-user-select:none;user-select:none}
+.zooming .shield{display:block}
+.zooming .shield.on{cursor:none}
+.lens{position:fixed;left:0;top:0;width:var(--L,220px);height:var(--L,220px);border-radius:50%;border:3px solid var(--ink);box-shadow:0 12px 30px rgba(90,30,20,.35),inset 0 0 0 2px rgba(255,255,255,.7);background-color:#fdfaf4;background-repeat:no-repeat;pointer-events:none;z-index:50;display:none;will-change:transform}
+.lens.on{display:block}
+.bar button[aria-pressed=true].zbtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:600px){.zbtn span{display:none}header .addr{display:inline-block;font-size:13px;line-height:1.45;max-width:300px}header .addr svg{vertical-align:-3px;margin-right:4px}header .addr .sep{display:none}.wrap{width:min(92vw,calc((100svh - 255px)*.707))}.count{min-width:auto;font-size:13px}.bar{gap:6px;padding:30px 8px 16px}.bar button,.bar a{padding:0 10px}.bar .wa span{display:none}.hint{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
@@ -77,6 +83,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
         </div>
       </div>
     </div>
+    <div class="shield" id="shield" aria-hidden="true"></div>
     <div class="hint" id="hint">Arraste a ponta da página para virar</div>
   </div>
 </main>
@@ -84,12 +91,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <button id="prev" aria-label="Página anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <span class="count" id="count" aria-live="polite">Capa</span>
   <button id="next" aria-label="Próxima página"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="zoom" class="zbtn" aria-pressed="false" aria-label="Lupa: ampliar a página"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5" id="zoomPlus"/></svg><span>Lupa</span></button>
   <button id="snd" aria-pressed="true" aria-label="Som de página"><svg class="i" viewBox="0 0 24 24" id="sndIcon"></svg></button>
   <a class="wa" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20Menu%20de%20Natal%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Encomendar pelo WhatsApp">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
     <span>Encomendar</span>
   </a>
 </nav>
+<div class="lens" id="lens" aria-hidden="true"></div>
 <script src="pageflip.js"></script>
 <script>
 {
@@ -106,9 +115,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 
   const label = i => {
     if (i === 0) return 'Capa';
-    if (i === total - 1) return 'Contracapa';
+    if (i === total - 1) return innerWidth < 600 ? `${total} de ${total}` : 'Contracapa';
     if (pf.getOrientation() === 'landscape' && i + 1 < total - 1) return `Páginas ${i + 1}–${i + 2}`;
-    return `Página ${i + 1} de ${total}`;
+    return innerWidth < 600 ? `${i + 1} de ${total}` : `Página ${i + 1} de ${total}`;
   };
   const update = () => {
     const i = pf.getCurrentPageIndex();
@@ -158,7 +167,60 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') pf.flipNext();
     if (e.key === 'ArrowLeft') pf.flipPrev();
+    if (e.key === 'Escape' && zoomOn) setZoom(false);
   });
+
+  /* lupa: lente redonda que amplia a página sob o mouse ou o dedo */
+  const wrap = document.querySelector('.wrap'), shield = $('shield'), lens = $('lens'), hint = $('hint');
+  const pages = [...bookEl.querySelectorAll('.page')];
+  const lastPage = pages[pages.length - 1];
+  let zoomOn = false, hintTimer = 0;
+  const showHint = txt => {
+    hint.textContent = txt; hint.classList.remove('off');
+    clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 3500);
+  };
+  const setZoom = on => {
+    zoomOn = on;
+    wrap.classList.toggle('zooming', on);
+    $('zoom').setAttribute('aria-pressed', String(on));
+    $('zoomPlus').setAttribute('d', on ? 'M15.5 15.5L21 21M8 10.5h5' : 'M15.5 15.5L21 21M8 10.5h5M10.5 8v5');
+    if (!on) { lens.classList.remove('on'); shield.classList.remove('on'); }
+    else showHint(matchMedia('(hover: hover)').matches ? 'Passe o mouse sobre a página' : 'Toque e arraste o dedo sobre a página');
+  };
+  $('zoom').addEventListener('click', () => setZoom(!zoomOn));
+
+  const pageAt = (x, y) => {
+    let hit = null;
+    for (const el of pages) {
+      if (el === lastPage || getComputedStyle(el).display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) hit = { el, r };
+    }
+    return hit;
+  };
+  const moveLens = e => {
+    const hit = pageAt(e.clientX, e.clientY);
+    if (!hit) { lens.classList.remove('on'); shield.classList.remove('on'); return; }
+    const touch = e.pointerType !== 'mouse';
+    const L = innerWidth < 600 ? 170 : 230, Z = innerWidth < 600 ? 2.8 : 2.4;
+    const img = hit.el.querySelector('img'), r = hit.r;
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    lens.style.setProperty('--L', L + 'px');
+    lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+    lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+    lens.style.backgroundPosition = `${L / 2 - px * Z}px ${L / 2 - py * Z}px`;
+    /* no toque, a lente sobe para o dedo não cobrir o que está sendo ampliado */
+    const lx = e.clientX - L / 2, ly = e.clientY - L / 2 - (touch ? L * .75 : 0);
+    lens.style.transform = `translate(${lx}px, ${Math.max(4, ly)}px)`;
+    lens.classList.add('on'); shield.classList.add('on');
+  };
+  shield.addEventListener('pointerdown', e => { e.preventDefault(); try { shield.setPointerCapture(e.pointerId); } catch (_) {} moveLens(e); });
+  shield.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) moveLens(e); });
+  const hideLens = e => { if (e.pointerType !== 'mouse' || e.type === 'pointerleave') { lens.classList.remove('on'); shield.classList.remove('on'); } };
+  shield.addEventListener('pointerup', hideLens);
+  shield.addEventListener('pointercancel', hideLens);
+  shield.addEventListener('pointerleave', hideLens);
+  pf.on('flip', () => { lens.classList.remove('on'); });
   /* links dentro das páginas continuam clicáveis */
   bookEl.addEventListener('click', e => { const a = e.target.closest('a'); if (a) e.stopPropagation(); }, true);
   update();
