@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu de Natal · Anne Meireles</title>
+<title>Cardápio de Fim de Ano · Anne Meireles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -28,6 +28,8 @@ main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-
 .page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .page.hard{background:#fbf6ec}
 .back{position:absolute;inset:0}.back>img{position:absolute;inset:0}
+.back .wa-hot{position:absolute;border-radius:999px;pointer-events:auto}
+.back .wa-hot:focus-visible{outline:3px solid #1f8f4e;outline-offset:3px}
 .back .card{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);background:rgba(255,252,246,.94);border-radius:14px;padding:7% 6%;text-align:center;color:#2f3b2a;box-shadow:0 10px 30px rgba(80,40,20,.18)}
 .back .card b{display:block;font:400 clamp(20px,3.2vw,34px)/1.05 "Yeseva One",serif;color:var(--red)}
 .back .card small{display:block;letter-spacing:.06em;font-weight:600;font-size:clamp(9px,1.1vw,13px);margin:6px 0 12px}
@@ -58,8 +60,8 @@ main.is-zoomed .unzoom{display:inline-flex}
 <body>
 <canvas id="snow"></canvas>
 <header>
-  <h1>Menu de <span>Natal</span></h1>
-  <p>Anne Meireles Patisserie</p>
+  <h1>Cardápio de <span>Fim de Ano</span></h1>
+  <p>Anne Meireles Patisserie · Café e Empório</p>
   <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Get%C3%BAlio%20Vargas%2C%20221%2C%20Centro%2C%20S%C3%A3o%20Louren%C3%A7o%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Getúlio Vargas, 221, Centro</span><i class="sep"> · </i> <span>São Lourenço/MG</span></a>
 </header>
 <main id="main">
@@ -68,20 +70,19 @@ main.is-zoomed .unzoom{display:inline-flex}
     <div class="loading" id="loading">Abrindo o cardápio…</div>
     <div class="zoomer" id="zoomer">
     <div class="book" id="book">
-      <div class="page hard" data-density="hard"><img src="pages/p1.jpg" alt="Capa: Menu Natal, Anne Meireles Patisserie"></div>
-      <div class="page"><img src="pages/p2.jpg" alt="Lembrei de você: lembrancinhas de Natal com preços"></div>
-      <div class="page"><img src="pages/p3.jpg" alt="Presentes doces: caixas e bombons de Natal com preços"></div>
-      <div class="page"><img src="pages/p4.jpg" alt="Sobremesas tradicionais com preços"></div>
-      <div class="page"><img src="pages/p5.jpg" alt="Informações: encomendas até 23/12, retirada na loja, pagamento e endereço"></div>
+      <div class="page hard" data-density="hard"><img src="pages/p1.jpg" alt="Capa: Cardápio de Fim de Ano, Anne Meireles Patisserie, Café e Empório"></div>
+      <div class="page"><img src="pages/p2.jpg" alt="Kits de Natal: Bom Dia Minas, Café das Montanhas e Doçura da Mantiqueira"></div>
+      <div class="page"><img src="pages/p3.jpg" alt="Kits de Natal: Aperitivo da Serra e Mediterrâneo da Mantiqueira"></div>
+      <div class="page"><img src="pages/p4.jpg" alt="Pavês de Natal com fotos e preços"></div>
+      <div class="page"><img src="pages/p5.jpg" alt="Combos da Casa com preço especial"></div>
+      <div class="page"><img src="pages/p6.jpg" alt="Cafeteria e Confeitaria"></div>
+      <div class="page"><img src="pages/p7.jpg" alt="Harmonizações"></div>
+      <div class="page"><img src="pages/p8.jpg" alt="Empório: queijos"></div>
+      <div class="page"><img src="pages/p9.jpg" alt="Empório: doces, mel, geleias, temperos, lembranças de Minas e licores"></div>
       <div class="page hard" data-density="hard">
         <div class="back">
-          <img src="pages/p6.jpg" alt="">
-          <div class="card">
-            <b>Feliz Natal!</b>
-            <small>ANNE MEIRELES PATISSERIE</small>
-            <a href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20Menu%20de%20Natal%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
-            <p>(35) 98821-0900<br>Av. Getúlio Vargas, 221, Centro<br>Encomendas até 23/12</p>
-          </div>
+          <img src="pages/p10.jpg" alt="Contracapa: Boas Festas, WhatsApp (35) 98821-0900, endereço Av. Getúlio Vargas, 221, Centro, São Lourenço/MG, pagamento em dinheiro, pix e cartão">
+          <a class="wa-hot" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp" style="left:28.33%;top:35.8%;width:43.33%;height:5.4%"></a>
         </div>
       </div>
     </div>
@@ -94,16 +95,16 @@ main.is-zoomed .unzoom{display:inline-flex}
   <span class="count" id="count" aria-live="polite">Capa</span>
   <button id="next" aria-label="Próxima página"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <button id="snd" aria-pressed="true" aria-label="Som de página"><svg class="i" viewBox="0 0 24 24" id="sndIcon"></svg></button>
-  <a class="wa" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20Menu%20de%20Natal%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Encomendar pelo WhatsApp">
+  <a class="wa" href="https://wa.me/5535988210900?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20fim%20de%20ano%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-    <span>Encomendar</span>
+    <span>Pedir</span>
   </a>
 </nav>
 <script src="pageflip.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
-  const bookEl = $('book'), total = 6;
+  const bookEl = $('book'), total = 10;
   const pf = new St.PageFlip(bookEl, {
     width: 500, height: 707, size: 'stretch',
     minWidth: 240, maxWidth: 1000, minHeight: 340, maxHeight: 1414,
@@ -128,7 +129,7 @@ main.is-zoomed .unzoom{display:inline-flex}
 
   /* som de papel: ruído filtrado gerado no navegador */
   let soundOn = true, ctx = null;
-  try { soundOn = localStorage.getItem('menuSom') !== '0'; } catch (e) {}
+  try { soundOn = localStorage.getItem('cardapioSom') !== '0'; } catch (e) {}
   const drawIcon = () => {
     $('sndIcon').innerHTML = soundOn
       ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'
@@ -153,7 +154,7 @@ main.is-zoomed .unzoom{display:inline-flex}
   };
   $('snd').addEventListener('click', () => {
     soundOn = !soundOn; drawIcon();
-    try { localStorage.setItem('menuSom', soundOn ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem('cardapioSom', soundOn ? '1' : '0'); } catch (e) {}
   });
 
   const hideHint = () => $('hint').classList.add('off');
